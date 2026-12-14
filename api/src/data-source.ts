@@ -6,10 +6,6 @@ import { dirname } from 'node:path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-console.log('DB_USER:', JSON.stringify(process.env.DB_USER));
-console.log('DB_PASS:', !!process.env.DB_PASS);
-console.log('DB_NAME:', process.env.DB_NAME);
-
 export const options: DataSourceOptions = {
   type: 'mysql',
   username: process.env.DB_USER,

@@ -1,0 +1,11 @@
+[33mad1affe[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m feature: auth module #2
+[33m1c068ab[m feature: auth controller, реализовано хранение сессия в куки в течении 7 дней, регистрация выход и т.д #2
+[33m33f94e2[m feature: auth service, реальзовано - регистрация автризация и т.д  #2
+[33m50bd525[m feature: auth guard and admin guard #2
+[33m79123c8[m feature: auth entity
+[33m0d4fa93[m feature: сделана миграция user entity
+[33m3ab1350[m feature: user module #3
+[33m7193b0b[m добвлено подключение к базе #1
+[33me535a04[m fix: в вебе был свой гит репозиторий, вышел как submodule
+[33m8d588fc[m start
+[33m73eab08[m Initial commit
