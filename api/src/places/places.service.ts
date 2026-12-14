@@ -5,9 +5,9 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { ReviewsService } from '../review/reviews.service.js';
 import { CreatePlaceDto } from './dto/create-place.dto.js';
 import { Place } from './entities/place.entity.js';
-import { ReviewsService } from '../review/review.service.js';
 
 @Injectable()
 export class PlacesService {
@@ -20,7 +20,7 @@ export class PlacesService {
     const rating = await this.reviews.ratings();
     return list.map((p) => ({ ...p, ...rating(p.id) }));
   }
-  
+
   async findOne(id: number) {
     const place = await this.places.findOneBy({ id });
     if (!place) throw new NotFoundException();

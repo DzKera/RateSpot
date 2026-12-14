@@ -8,8 +8,8 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard, type AuthRequest } from '../auth/guard/auth.guard.js';
-import { CreateReviewDto } from './dto/create-review.dto.js';
-import { ReviewsService } from './review.service.js';
+import { CreateReviewDto } from './dto/create-reviews.dto.js';
+import { ReviewsService } from './reviews.service.js';
 
 @Controller()
 export class ReviewsController {

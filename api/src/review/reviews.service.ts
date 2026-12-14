@@ -2,8 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Place } from '../places/entities/place.entity.js';
-import { CreateReviewDto } from './dto/create-review.dto.js';
-import { Review } from './entities/review.entity.js';
+import { CreateReviewDto } from './dto/create-reviews.dto.js';
+import { Review } from './entities/reviews.entity.js';
 
 const round = (n: number) => Math.round(n * 10) / 10;
 

@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
-import { UsersModule } from './users/users.module.js';
-import { TypeOrmModule } from '@nestjs/typeorm';
 import { options } from './data-source.js';
 import { PlacesModule } from './places/places.module.js';
-import { ReviewModule } from './review/review.module.js';
+import { ReviewsModule } from './review/reviews.module.js';
+import { UsersModule } from './users/users.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -22,7 +22,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     UsersModule,
     PlacesModule,
-    ReviewModule,
+    ReviewsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
