@@ -1,5 +1,5 @@
 import { Onest, Unbounded } from 'next/font/google';
-import Providers from '../provider/provider';
+import Providers from './provider';
 import Header from '../components/Header';
 import './style/global.css';
 
