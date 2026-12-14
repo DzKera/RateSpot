@@ -1,42 +1,39 @@
 import {
+  Body,
   Controller,
   Get,
-  Post,
-  Body,
-  Patch,
   Param,
-  Delete,
+  ParseIntPipe,
+  Post,
+  Req,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
-import { PlacesService } from './places.service.js';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { AuthGuard, type AuthRequest } from '../auth/guard/auth.guard.js';
+import { imageUpload } from '../common/upload.js';
 import { CreatePlaceDto } from './dto/create-place.dto.js';
-import { UpdatePlaceDto } from './dto/update-place.dto.js';
+import { PlacesService } from './places.service.js';
 
 @Controller('places')
 export class PlacesController {
-  constructor(private readonly placesService: PlacesService) {}
+  constructor(private service: PlacesService) {}
+  @Get() findAll() {
+    return this.service.findAll();
+  }
+  @Get(':id') findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.service.findOne(id);
+  }
 
   @Post()
-  create(@Body() createPlaceDto: CreatePlaceDto) {
-    return this.placesService.create(createPlaceDto);
-  }
-
-  @Get()
-  findAll() {
-    return this.placesService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.placesService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePlaceDto: UpdatePlaceDto) {
-    return this.placesService.update(+id, updatePlaceDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.placesService.remove(+id);
+  @UseGuards(AuthGuard)
+  @UseInterceptors(FileInterceptor('image', imageUpload))
+  create(
+    @Body() dto: CreatePlaceDto,
+    @UploadedFile() file: Express.Multer.File,
+    @Req() req: AuthRequest,
+  ) {
+    return this.service.create(dto, file, req.user.id);
   }
 }
