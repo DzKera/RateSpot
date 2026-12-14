@@ -1,5 +1,6 @@
 import {
   Controller,
+  Delete,
   Param,
   ParseIntPipe,
   Post,
@@ -12,6 +13,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthGuard, type AuthRequest } from '../auth/guard/auth.guard.js';
 import { imageUpload } from '../common/upload.js';
 import { PhotosService } from './photos.service.js';
+import { AdminGuard } from '../auth/guard/admin.guard.js';
 
 @Controller()
 export class PhotosController {
@@ -25,5 +27,11 @@ export class PhotosController {
     @Req() req: AuthRequest,
   ) {
     return this.service.add(id, file, req.user.id);
+  }
+
+  @Delete('photos/:id')
+  @UseGuards(AuthGuard, AdminGuard)
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.service.remove(id);
   }
 }

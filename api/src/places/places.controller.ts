@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseIntPipe,
@@ -15,6 +16,7 @@ import { AuthGuard, type AuthRequest } from '../auth/guard/auth.guard.js';
 import { imageUpload } from '../common/upload.js';
 import { CreatePlaceDto } from './dto/create-place.dto.js';
 import { PlacesService } from './places.service.js';
+import { AdminGuard } from '../auth/guard/admin.guard.js';
 
 @Controller('places')
 export class PlacesController {
@@ -35,5 +37,11 @@ export class PlacesController {
     @Req() req: AuthRequest,
   ) {
     return this.service.create(dto, file, req.user.id);
+  }
+
+  @Delete(':id')
+  @UseGuards(AuthGuard, AdminGuard)
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.service.remove(id);
   }
 }

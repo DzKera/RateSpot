@@ -61,4 +61,8 @@ export class ReviewsService {
       throw new NotFoundException();
     return this.reviews.save({ ...dto, placeId, userId });
   }
+
+  async remove(id: number) {
+    if (!(await this.places.delete(id)).affected) throw new NotFoundException();
+  }
 }

@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Param,
   ParseIntPipe,
   Post,
@@ -10,6 +11,7 @@ import {
 import { AuthGuard, type AuthRequest } from '../auth/guard/auth.guard.js';
 import { CreateReviewDto } from './dto/create-reviews.dto.js';
 import { ReviewsService } from './reviews.service.js';
+import { AdminGuard } from '../auth/guard/admin.guard.js';
 
 @Controller()
 export class ReviewsController {
@@ -22,5 +24,11 @@ export class ReviewsController {
     @Req() req: AuthRequest,
   ) {
     return this.service.create(id, dto, req.user.id);
+  }
+
+  @Delete('reviews/:id')
+  @UseGuards(AuthGuard, AdminGuard)
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.service.remove(id);
   }
 }

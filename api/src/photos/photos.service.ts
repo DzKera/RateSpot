@@ -39,4 +39,8 @@ export class PhotosService {
       throw new NotFoundException();
     return this.photos.save({ file: file.filename, placeId, userId });
   }
+
+  async remove(id: number) {
+    if (!(await this.places.delete(id)).affected) throw new NotFoundException();
+  }
 }
