@@ -41,6 +41,9 @@ importers:
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
+      multer:
+        specifier: ^2.5.0
+        version: 2.5.0
       mysql2:
         specifier: ^3.26.6
         version: 3.26.6(@types/node@24.19.5)
