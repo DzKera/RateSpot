@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { PhotosService } from '../photos/photos.service.js';
 import { ReviewsService } from '../review/reviews.service.js';
 import { CreatePlaceDto } from './dto/create-place.dto.js';
 import { Place } from './entities/place.entity.js';
@@ -14,14 +15,17 @@ export class PlacesService {
   constructor(
     @InjectRepository(Place) private places: Repository<Place>,
     private reviews: ReviewsService,
+    private photos: PhotosService,
   ) {}
 
   async findAll() {
     const list = await this.places.find({ order: { createdAt: 'DESC' } });
     const rating = await this.reviews.ratings();
+    const count = await this.photos.counts();
     return list.map((p) => ({
       ...p,
       ...rating(p.id),
+      photosCount: count(p.id),
     }));
   }
 
@@ -33,6 +37,7 @@ export class PlacesService {
       ...place,
       ...rating(id),
       reviews: await this.reviews.findByPlace(id),
+      photos: await this.photos.findByPlace(id),
     };
   }
 
