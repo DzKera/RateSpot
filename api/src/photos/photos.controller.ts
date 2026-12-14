@@ -1,34 +1,29 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Param,
+  ParseIntPipe,
+  Post,
+  Req,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { AuthGuard, type AuthRequest } from '../auth/guard/auth.guard.js';
+import { imageUpload } from '../common/upload.js';
 import { PhotosService } from './photos.service.js';
-import { CreatePhotoDto } from './dto/create-photo.dto.js';
-import { UpdatePhotoDto } from './dto/update-photo.dto.js';
 
-@Controller('photos')
+@Controller()
 export class PhotosController {
-  constructor(private readonly photosService: PhotosService) {}
-
-  @Post()
-  create(@Body() createPhotoDto: CreatePhotoDto) {
-    return this.photosService.create(createPhotoDto);
-  }
-
-  @Get()
-  findAll() {
-    return this.photosService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.photosService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePhotoDto: UpdatePhotoDto) {
-    return this.photosService.update(+id, updatePhotoDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.photosService.remove(+id);
+  constructor(private service: PhotosService) {}
+  @Post('places/:id/photos')
+  @UseGuards(AuthGuard)
+  @UseInterceptors(FileInterceptor('image', imageUpload))
+  add(
+    @Param('id', ParseIntPipe) id: number,
+    @UploadedFile() file: Express.Multer.File,
+    @Req() req: AuthRequest,
+  ) {
+    return this.service.add(id, file, req.user.id);
   }
 }
