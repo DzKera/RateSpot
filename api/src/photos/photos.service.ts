@@ -1,26 +1,42 @@
-import { Injectable } from '@nestjs/common';
-import { CreatePhotoDto } from './dto/create-photo.dto.js';
-import { UpdatePhotoDto } from './dto/update-photo.dto.js';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Place } from '../places/entities/place.entity.js';
+import { Photo } from './entities/photo.entity.js';
 
 @Injectable()
 export class PhotosService {
-  create(createPhotoDto: CreatePhotoDto) {
-    return 'This action adds a new photo';
+  constructor(
+    @InjectRepository(Photo) private photos: Repository<Photo>,
+    @InjectRepository(Place) private places: Repository<Place>,
+  ) {}
+  findByPlace(placeId: number) {
+    return this.photos.findBy({ placeId });
   }
 
-  findAll() {
-    return `This action returns all photos`;
+  async counts() {
+    const rows = await this.photos
+      .createQueryBuilder('p')
+      .select('p.placeId', 'placeId')
+      .addSelect('COUNT(*)', 'count')
+      .groupBy('p.placeId')
+      .getRawMany();
+    return (id: number) =>
+      Number(rows.find((x) => x.placeId === id)?.count ?? 0);
   }
-
-  findOne(id: number) {
-    return `This action returns a #${id} photo`;
-  }
-
-  update(id: number, updatePhotoDto: UpdatePhotoDto) {
-    return `This action updates a #${id} photo`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} photo`;
+  async add(
+    placeId: number,
+    file: Express.Multer.File | undefined,
+    userId: number,
+  ) {
+    if (!file)
+      throw new BadRequestException({ errors: { image: 'Выберите фото' } });
+    if (!(await this.places.existsBy({ id: placeId })))
+      throw new NotFoundException();
+    return this.photos.save({ file: file.filename, placeId, userId });
   }
 }
