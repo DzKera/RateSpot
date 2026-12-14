@@ -12,8 +12,8 @@ export const options: DataSourceOptions = {
   password: process.env.DB_PASS,
   database: process.env.DB_NAME,
   entities: [__dirname + '/**/*.entity{.ts,.js}'],
-  migrations: [__dirname + '/migrations/*{.ts,.js}'],
-  migrationsRun: false,
+  migrations: [__dirname + '/migrations/*.js'],
+  migrationsRun: true,
   extra: {
     allowPublicKeyRetrieval: true,
   },

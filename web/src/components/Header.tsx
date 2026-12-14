@@ -1,9 +1,9 @@
 'use client';
-import { useEffect } from 'react';
-import Link from 'next/link';
 import { Button, Flex } from 'antd';
+import Link from 'next/link';
+import { useEffect } from 'react';
 import { api } from '../lib/api';
-import { useUser } from '../type_interface/Type_Interface';
+import { useUser } from '../store/user.store';
 
 export default function Header() {
   const { user, ready, setUser } = useUser();

@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import * as bcrypt from 'bcrypt';
+import bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
 import { Repository } from 'typeorm';
 import { User } from '../users/entities/user.entity.js';
@@ -35,7 +35,7 @@ export class AuthService {
     await this.sessions.save({ token, user });
     return token;
   }
-  
+
   logout(token: string) {
     return this.sessions.delete({ token });
   }

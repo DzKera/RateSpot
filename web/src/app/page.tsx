@@ -1,4 +1,3 @@
-'use client';
 export default function Home() {
-  <div></div>;
+  return <h1>Все заведения</h1>;
 }

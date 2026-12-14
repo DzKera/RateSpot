@@ -1,8 +1,8 @@
 'use client';
-import { useRouter } from 'next/navigation';
 import { Button, Card, Form, Input } from 'antd';
+import { useRouter } from 'next/navigation';
 import { api, showErrors } from '../lib/api';
-import { useUser } from '../type_interface/Type_Interface';
+import { useUser } from '../store/user.store';
 
 export default function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const [form] = Form.useForm();
