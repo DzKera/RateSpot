@@ -1,26 +1,36 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { CreatePlaceDto } from './dto/create-place.dto.js';
-import { UpdatePlaceDto } from './dto/update-place.dto.js';
+import { Place } from './entities/place.entity.js';
 
 @Injectable()
 export class PlacesService {
-  create(createPlaceDto: CreatePlaceDto) {
-    return 'This action adds a new place';
-  }
-
+  constructor(@InjectRepository(Place) private places: Repository<Place>) {}
   findAll() {
-    return `This action returns all places`;
+    return this.places.find({ order: { createdAt: 'DESC' } });
   }
-
-  findOne(id: number) {
-    return `This action returns a #${id} place`;
+  async findOne(id: number) {
+    const place = await this.places.findOneBy({ id });
+    if (!place) throw new NotFoundException();
+    return place;
   }
-
-  update(id: number, updatePlaceDto: UpdatePlaceDto) {
-    return `This action updates a #${id} place`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} place`;
+  create(
+    { title, description }: CreatePlaceDto,
+    file: Express.Multer.File | undefined,
+    userId: number,
+  ) {
+    if (!file)
+      throw new BadRequestException({ errors: { image: 'Добавьте фото' } });
+    return this.places.save({
+      title,
+      description,
+      image: file.filename,
+      userId,
+    });
   }
 }
