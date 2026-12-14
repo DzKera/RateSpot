@@ -7,6 +7,7 @@ import { api, img, showErrors } from '../../../lib/api';
 import type { PlaceFull } from '../../../lib/types';
 import { useUser } from '../../../store/user.store';
 import Stamp from '../../../components/Stemp';
+import DeleteButton from '@/src/components/DeleteButton';
 
 const marks = [
   ['foodRating', 'Кухня'],
@@ -115,6 +116,7 @@ export default function PlacePage() {
             {photos.map((p) => (
               <Col key={p.id} xs={12} md={8} lg={6}>
                 <img className="gallery" src={img(p.file)} alt={place.title} />
+                <DeleteButton url={`/photos/${p.id}`} onDone={load} />
               </Col>
             ))}
           </Row>
