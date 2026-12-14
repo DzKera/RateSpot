@@ -128,6 +128,7 @@ export default function PlacePage() {
           <div>
             <span className="eyebrow">ВПЕЧАТЛЕНИЯ ГОСТЕЙ</span>
             <h2>Отзывы</h2>
+            <div></div>
           </div>
           <span className="places-count">{reviews.length} отзывов</span>
         </div>
@@ -141,6 +142,9 @@ export default function PlacePage() {
                 <div className="review-header">
                   <strong>{r.author}</strong>
                   <span>{new Date(r.createdAt).toLocaleDateString('ru-RU')}</span>
+                  <div>
+                    <DeleteButton url={`/reviews/${r.id}`} onDone={load} />
+                  </div>
                 </div>
                 <p>{r.text}</p>
                 <div className="review-ratings">
