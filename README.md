@@ -1,25 +1,103 @@
-# Рейтинг заведений
+### Пользователи
+- Регистрация и авторизация.
+- Авторизация через HTTP-only cookie.
+- Просмотр списка заведений и подробной информации о каждом из них.
+- Просмотр общей оценки и оценок по отдельным категориям.
+- Просмотр отзывов и фотографий.
+- Добавление отзывов с оценками кухни, обслуживания и обстановки.
+- Загрузка фотографий заведений.
 
-NestJS, TypeORM, MySQL, Next.js, Ant Design, Axios, Zustand.
+### Администрирование
+- Создание заведений.
+- Удаление заведений.
+- Удаление отзывов и фотографий.
+- Разграничение прав доступа по ролям `user` и `admin`.
 
+## Установка и запуск
 
-## Запуск
+### 2. Настройка Backend
 
-1. MySQL: `CREATE DATABASE rating CHARACTER SET utf8mb4;`
-2. server/.env: DB_USER, DB_PASS, DB_NAME
-3. `cd server && pnpm install && pnpm approve-builds` (разрешить bcrypt)
-4. `pnpm run seed` (создаёт таблицы и данные)
-5. `pnpm run start:dev` (порт 4000)
-6. `cd client && pnpm install && pnpm run dev` (порт 3000)
+```bash
+cd api
+pnpm install
+```
 
-## Начальные данные
+Создайте файл `.env` в папке `api`:
 
-admin / admin123. Пользователи timur, aigerim, dana / user123.
-Три заведения, одно без отзывов.
+```env
+PORT=8000
 
-## Маршруты
+DB_USER=root
+DB_PASS=your_password
+DB_NAME=restaurant_ratings
 
-- POST /auth/register, /auth/login, /auth/logout; GET /auth/me
-- GET /places, /places/:id; POST /places (вход)
-- POST /places/:id/reviews, /places/:id/photos (вход)
-- DELETE /places/:id, /reviews/:id, /photos/:id (admin)
+WEB_ORIGIN=http://localhost:3000
+```
+
+Создайте базу данных MySQL с именем `restaurant_ratings`.
+
+Запустите backend:
+
+```bash
+pnpm run start:dev
+```
+
+API будет доступно по адресу:
+
+```text
+http://localhost:8000/api
+```
+
+### 3. Настройка Frontend
+
+Откройте второй терминал:
+
+```bash
+cd web
+pnpm install
+```
+
+Создайте файл `.env.local`:
+
+```env
+NEXT_PUBLIC_API=http://localhost:8000/api
+```
+
+Запустите frontend:
+
+```bash
+pnpm run dev
+```
+
+Приложение будет доступно по адресу:
+
+```text
+http://localhost:3000
+```
+
+## API
+
+Основные маршруты:
+
+| Метод | Endpoint | Описание |
+|---|---|---|
+| POST | `/api/auth/register` | Регистрация |
+| POST | `/api/auth/login` | Авторизация |
+| GET | `/api/auth/me` | Текущий пользователь |
+| POST | `/api/auth/logout` | Выход |
+| GET | `/api/places` | Список заведений |
+| GET | `/api/places/:id` | Информация о заведении |
+| POST | `/api/places` | Создание заведения |
+| DELETE | `/api/places/:id` | Удаление заведения |
+| POST | `/api/places/:id/reviews` | Добавление отзыва |
+| DELETE | `/api/reviews/:id` | Удаление отзыва |
+| POST | `/api/places/:id/photos` | Загрузка фотографии |
+| DELETE | `/api/photos/:id` | Удаление фотографии |
+
+## Безопасность
+
+- Пароли хранятся в виде bcrypt-хешей.
+- Сессия хранится в HTTP-only cookie.
+- Доступ к защищённым маршрутам контролируется через Guards.
+- Для административных операций предусмотрена отдельная проверка роли.
+- Входящие данные проверяются с помощью class-validator.
