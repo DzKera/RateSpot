@@ -41,6 +41,8 @@ export class PhotosService {
   }
 
   async remove(id: number) {
-    if (!(await this.places.delete(id)).affected) throw new NotFoundException();
+    if (!(await this.photos.delete(id)).affected) {
+      throw new NotFoundException('Фотография не найдена');
+    }
   }
 }

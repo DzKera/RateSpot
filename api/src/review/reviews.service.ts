@@ -63,6 +63,8 @@ export class ReviewsService {
   }
 
   async remove(id: number) {
-    if (!(await this.places.delete(id)).affected) throw new NotFoundException();
+    if (!(await this.reviews.delete(id)).affected) {
+      throw new NotFoundException('Отзыв не найден');
+    }
   }
 }
