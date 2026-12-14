@@ -98,8 +98,9 @@ export default function Home() {
                     </div>
                   </div>
                 </Link>
-
-                <DeleteButton url={`/places/${p.id}`} onDone={load} />
+                <div className="place-card-actions">
+                  <DeleteButton url={`/places/${p.id}`} onDone={load} />
+                </div>{' '}
               </div>
             ))}
           </div>

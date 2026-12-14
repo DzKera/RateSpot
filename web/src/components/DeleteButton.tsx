@@ -19,15 +19,15 @@ export default function DeleteButton({
     try {
       await api.delete(url);
       await onDone();
-      message.success('Заведение удалено');
+      message.success('удалено');
     } catch (error: any) {
       console.log('Ошибка удаления:', error.response?.status, error.response?.data);
-      message.error(error.response?.data?.message || 'Не удалось удалить заведение');
+      message.error(error.response?.data?.message || 'Не удалось удалить');
     }
   };
 
   return (
-    <Popconfirm title="Удалить заведение?" okText="Да" cancelText="Нет" onConfirm={remove}>
+    <Popconfirm title="Удалить?" okText="Да" cancelText="Нет" onConfirm={remove}>
       <Button danger size="small">
         Удалить
       </Button>

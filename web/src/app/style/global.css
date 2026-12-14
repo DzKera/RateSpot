@@ -544,3 +544,41 @@ main {
   line-height: 1.2;
   padding: 5px;
 }
+/* Кнопка удаления в карточке заведения */
+.place-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 16px 16px;
+}
+
+/* Фотографии */
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gallery-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 4px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.review-author {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.review-header > button,
+.review-header > div {
+  flex-shrink: 0;
+}

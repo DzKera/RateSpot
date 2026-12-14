@@ -115,8 +115,12 @@ export default function PlacePage() {
           <Row gutter={[16, 16]}>
             {photos.map((p) => (
               <Col key={p.id} xs={12} md={8} lg={6}>
-                <img className="gallery" src={img(p.file)} alt={place.title} />
-                <DeleteButton url={`/photos/${p.id}`} onDone={load} />
+                <div className="gallery-item">
+                  <img className="gallery" src={img(p.file)} alt={place.title} />
+                  <div className="gallery-actions">
+                    <DeleteButton url={`/photos/${p.id}`} onDone={load} />
+                  </div>
+                </div>
               </Col>
             ))}
           </Row>
@@ -140,11 +144,11 @@ export default function PlacePage() {
             {reviews.map((r) => (
               <Card key={r.id} className="review-card">
                 <div className="review-header">
-                  <strong>{r.author}</strong>
-                  <span>{new Date(r.createdAt).toLocaleDateString('ru-RU')}</span>
-                  <div>
-                    <DeleteButton url={`/reviews/${r.id}`} onDone={load} />
+                  <div className="review-author">
+                    <strong>{r.author}</strong>
+                    <span>{new Date(r.createdAt).toLocaleDateString('ru-RU')}</span>
                   </div>
+                  <DeleteButton url={`/reviews/${r.id}`} onDone={load} />
                 </div>
                 <p>{r.text}</p>
                 <div className="review-ratings">
