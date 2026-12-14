@@ -1,21 +1,33 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { api, img } from '../lib/api';
 import type { Place } from '../lib/types';
 import Stamp from '../components/Stemp';
+import DeleteButton from '../components/DeleteButton';
 
 export default function Home() {
   const [places, setPlaces] = useState<Place[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      setError('');
+      const response = await api.get('/places');
+      setPlaces(response.data);
+    } catch (e) {
+      console.error('Ошибка загрузки заведений:', e);
+      setError('Не удалось загрузить заведения.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    api
-      .get('/places')
-      .then((r) => setPlaces(r.data))
-      .finally(() => setLoading(false));
-  }, []);
+    load();
+  }, [load]);
 
   return (
     <div className="home-page">
@@ -34,6 +46,7 @@ export default function Home() {
             Исследовать заведения <span>↓</span>
           </a>
         </div>
+
         <div className="hero-decoration">
           TASTE
           <br />
@@ -48,36 +61,46 @@ export default function Home() {
             <h2>Популярные места</h2>
             <p>Выбирайте место для следующего впечатления.</p>
           </div>
+
           <span className="places-count">{places.length} заведений</span>
         </div>
 
         {loading ? (
           <p className="empty-state">Загружаем заведения...</p>
+        ) : error ? (
+          <p className="empty-state">{error}</p>
         ) : places.length === 0 ? (
           <p className="empty-state">Пока заведений нет.</p>
         ) : (
           <div className="places-grid">
             {places.map((p) => (
-              <Link href={`/places/${p.id}`} key={p.id} className="place-card">
-                <div className="place-image-wrap">
-                  <img src={img(p.image)} alt={p.title} />
-                  <div className="place-rating">
-                    <Stamp value={p.total} />
-                  </div>
-                </div>
+              <div className="place-card" key={p.id}>
+                <Link href={`/places/${p.id}`} className="place-card-link">
+                  <div className="place-image-wrap">
+                    <img src={img(p.image)} alt={p.title} />
 
-                <div className="place-info">
-                  <h3>{p.title}</h3>
-                  <div className="place-meta">
-                    <span>{p.reviewsCount} отзывов</span>
-                    <span>·</span>
-                    <span>{p.photosCount} фото</span>
+                    <div className="place-rating">
+                      <Stamp value={p.total} />
+                    </div>
                   </div>
-                  <div className="place-link">
-                    Смотреть заведение <span>↗</span>
+
+                  <div className="place-info">
+                    <h3>{p.title}</h3>
+
+                    <div className="place-meta">
+                      <span>{p.reviewsCount} отзывов</span>
+                      <span>·</span>
+                      <span>{p.photosCount} фото</span>
+                    </div>
+
+                    <div className="place-link">
+                      Смотреть заведение <span>↗</span>
+                    </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+
+                <DeleteButton url={`/places/${p.id}`} onDone={load} />
+              </div>
             ))}
           </div>
         )}
