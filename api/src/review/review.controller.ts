@@ -1,34 +1,26 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { ReviewService } from './review.service.js';
+import {
+  Body,
+  Controller,
+  Param,
+  ParseIntPipe,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import { AuthGuard, type AuthRequest } from '../auth/guard/auth.guard.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
-import { UpdateReviewDto } from './dto/update-review.dto.js';
+import { ReviewsService } from './review.service.js';
 
-@Controller('review')
-export class ReviewController {
-  constructor(private readonly reviewService: ReviewService) {}
-
-  @Post()
-  create(@Body() createReviewDto: CreateReviewDto) {
-    return this.reviewService.create(createReviewDto);
-  }
-
-  @Get()
-  findAll() {
-    return this.reviewService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.reviewService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateReviewDto: UpdateReviewDto) {
-    return this.reviewService.update(+id, updateReviewDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.reviewService.remove(+id);
+@Controller()
+export class ReviewsController {
+  constructor(private service: ReviewsService) {}
+  @Post('places/:id/reviews')
+  @UseGuards(AuthGuard)
+  create(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: CreateReviewDto,
+    @Req() req: AuthRequest,
+  ) {
+    return this.service.create(id, dto, req.user.id);
   }
 }
