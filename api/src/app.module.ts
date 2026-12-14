@@ -8,6 +8,7 @@ import { options } from './data-source.js';
 import { PlacesModule } from './places/places.module.js';
 import { ReviewsModule } from './review/reviews.module.js';
 import { UsersModule } from './users/users.module.js';
+import { PhotosModule } from './photos/photos.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -23,6 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     UsersModule,
     PlacesModule,
     ReviewsModule,
+    PhotosModule,
   ],
   controllers: [AppController],
   providers: [AppService],

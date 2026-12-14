@@ -15,10 +15,14 @@ export class PlacesService {
     @InjectRepository(Place) private places: Repository<Place>,
     private reviews: ReviewsService,
   ) {}
+
   async findAll() {
     const list = await this.places.find({ order: { createdAt: 'DESC' } });
     const rating = await this.reviews.ratings();
-    return list.map((p) => ({ ...p, ...rating(p.id) }));
+    return list.map((p) => ({
+      ...p,
+      ...rating(p.id),
+    }));
   }
 
   async findOne(id: number) {
@@ -45,5 +49,9 @@ export class PlacesService {
       image: file.filename,
       userId,
     });
+  }
+
+  async remove(id: number) {
+    if (!(await this.places.delete(id)).affected) throw new NotFoundException();
   }
 }
